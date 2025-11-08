@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Explorer</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins", Arial, sans-serif; }
+    body { background: linear-gradient(135deg, #a5f3fc, #d8b4fe, #fbcfe8); background-size:400% 400%; animation: gradientBG 12s ease infinite; color:#1e293b; line-height:1.6; }
+    @keyframes gradientBG { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    header { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); padding:20px 50px; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #f9a8d4; }
+    header h1 { font-size:1.8rem; color:#9333ea; }
+    nav a { margin:0 15px; text-decoration:none; color:#1e293b; font-weight:600; cursor:pointer; }
+    nav a:hover { color:#9333ea; }
+    .hero { text-align:center; padding:50px 20px; }
+    .hero h2 { font-size:2.5rem; font-weight:bold; color:#1e293b; }
+    .hero span { color:#ec4899; }
+    .hero p { margin-top:10px; font-size:1.1rem; color:#374151; }
+    .search-bar { margin-top:15px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .search-bar input, .search-bar select { padding:10px 15px; border:2px solid #9333ea; border-radius:8px; outline:none; width:280px; font-size:1rem; }
+    .search-bar button { padding:12px 20px; border:none; border-radius:8px; background:#9333ea; color:white; cursor:pointer; font-weight:bold; transition:all 0.2s ease; }
+    .search-bar button:hover { background:#7e22ce; }
+    .careers { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:15px; padding:40px; }
+    .career-card { background:white; padding:25px; border-radius:15px; text-align:center; transition:transform 0.2s ease; border:2px solid #f9a8d4; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
+    .career-card:hover { transform:translateY(-5px); background:#fef3c7; }
+    .career-card h3 { margin-bottom:10px; color:#ec4899; font-size:1.3rem; }
+    .career-card p { font-size:1rem; color:#374151; }
+    .career-card button { margin-top:15px; padding:10px 20px; border:none; border-radius:8px; background:#9333ea; color:white; font-weight:bold; cursor:pointer; }
+    .career-card button:hover { background:#7e22ce; }
+    .path-screen { display:none; text-align:left; padding:40px 20px; }
+    .path-screen h2 { font-size:2rem; color:#9333ea; margin-bottom:10px; }
+    .path-screen p { font-size:1.1rem; color:#374151; margin-bottom:20px; }
+    .path-steps { display:flex; flex-direction:column; gap:15px; }
+    .step { background:white; padding:15px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); border-left:8px solid #9333ea; }
+    .step h3 { color:#ec4899; margin-bottom:5px; }
+    .step p { font-size:1rem; color:#374151; }
+    .back-btn { margin:15px 0; padding:10px 15px; border:none; border-radius:8px; background:#9333ea; color:white; font-weight:bold; cursor:pointer; }
+    .back-btn:hover { background:#7e22ce; }
+    footer { background: rgba(255,255,255,0.8); text-align:center; padding:20px; margin-top:50px; border-top:2px solid #f9a8d4; font-size:0.9rem; color:#1e293b; font-weight:600; }
+    .error { color:red; font-weight:600; margin-top:5px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Career Explorer</h1>
+    <nav>
+      <a onclick="showHome()">Home</a>
+      <a onclick="showAllCareers()">Careers</a>
+      <a onclick="showAbout()">About</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h2>Dream Big, <span>Start Today!</span></h2>
+    <p>Tell us what you’re studying now, and your dream career 🚀</p>
+    <div class="search-bar">
+      <input type="text" id="classInput" placeholder="What class are you studying now? (1-12)">
+      <input list="careerList" type="text" id="careerInput" placeholder="What is your dream career?">
+      <datalist id="careerList">
+        <option value="Doctor">
+        <option value="Engineer">
+        <option value="Teacher">
+        <option value="Artist">
+        <option value="Banker">
+        <option value="Lawyer">
+        <option value="Pilot">
+        <option value="Nurse">
+        <option value="Scientist">
+        <option value="Chef">
+        <option value="Actor">
+        <option value="Journalist">
+        <option value="Farmer">
+        <option value="Designer">
+        <option value="Entrepreneur">
+        <option value="Programmer">
+        <option value="Musician">
+        <option value="Photographer">
+        <option value="Athlete">
+        <option value="Psychologist">
+      </datalist>
+      <button onclick="showPath()">Next</button>
+      <p id="errorMsg" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Careers Section -->
+  <section class="careers" id="careerOptions">
+    <div class="career-card"><h3>Doctor</h3><p>Help people and save lives with compassion and science.</p><button onclick="exploreCareer('Doctor')">Explore</button></div>
+    <div class="career-card"><h3>Engineer</h3><p>Create machines, bridges, and future technology.</p><button onclick="exploreCareer('Engineer')">Explore</button></div>
+    <div class="career-card"><h3>Artist</h3><p>Paint, draw, or design to share your imagination.</p><button onclick="exploreCareer('Artist')">Explore</button></div>
+    <div class="career-card"><h3>Teacher</h3><p>Inspire students and spread knowledge everywhere.</p><button onclick="exploreCareer('Teacher')">Explore</button></div>
+  </section>
+
+  <!-- Second Screen -->
+  <section class="path-screen" id="pathScreen">
+    <h2 id="greeting"></h2>
+    <p id="introText"></p>
+    <button class="back-btn" onclick="backHome()">⬅ Back</button>
+    <div class="path-steps" id="careerPath"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="aboutSection" style="display:none; text-align:center; padding:40px 20px;">
+    <h2 style="color:#9333ea;">About A Guide to Career Exploration</h2>
+    <p style="max-width:600px; margin:auto; color:#374151; font-size:1rem; margin-top:10px;">
+      Career exploration helps students discover their interests, strengths, and potential career paths. It provides step-by-step guidance on what to study, where to study, exams to take, skills to build, and possible jobs. Start early, explore widely, and grow confidently! 🌱
+    </p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    🌟 Believe in yourself – your future starts here! 🌟
+  </footer>
+
+  <script>
+    const careersData = {
+      "doctor": { greeting:"Doctor ⚕️", intro:"Help people and save lives — You said you are in class ", steps:[{title:"Why this job?", detail:"Doctors save lives and improve health. Compassion and knowledge are key."},{title:"Who suits this?", detail:"People who love science, care for others, and are patient."},{title:"After Class 10", detail:"Take Science with Biology, Physics, Chemistry."},{title:"After Class 12", detail:"Write NEET to join MBBS."},{title:"UG Degree", detail:"MBBS — 5.5 years including internship."},{title:"Skills & Projects", detail:"Biology, Chemistry, Patient care. Intern in hospital."},{title:"Jobs/Growth", detail:"Work in hospitals, clinics, or research. Specialize to grow."},{title:"Possible Roles", detail:"Surgeon, Pediatrician, Cardiologist, General Physician."}]},
+      "engineer": { greeting:"Engineer ⚙️", intro:"Design, build, and solve problems — You said you are in class ", steps:[{title:"Why this job?", detail:"Engineers build apps, machines, buildings. Solve real-world problems."},{title:"Who suits this?", detail:"People who enjoy maths, experiments, and problem-solving."},{title:"After Class 10", detail:"Take Science with Maths and Physics."},{title:"After Class 12", detail:"Prepare for exams: JEE, EAMCET, State tests."},{title:"UG Degree", detail:"B.Tech/BE (4 years). Branches: CS, Mechanical, Civil, Electrical, etc."},{title:"Internships & Projects", detail:"Build apps, robots, participate in competitions."},{title:"Jobs/Growth", detail:"Work in companies, construction, software, or start your own."},{title:"Possible Roles", detail:"Civil Engineer, Software Engineer, ISRO/DRDO, Startups."}]},
+      "teacher": { greeting:"Teacher 📚", intro:"Inspire students — You said you are in class ", steps:[{title:"Why this job?", detail:"Teachers guide and inspire students."},{title:"Who suits this?", detail:"People who enjoy explaining, mentoring, and learning."},{title:"After Class 10", detail:"Choose any stream."},{title:"After Class 12", detail:"UG Degree (BA/B.Sc/B.Com) in subject of choice."},{title:"Next Step", detail:"B.Ed to gain professional teaching skills."},{title:"Jobs/Growth", detail:"Schools, Colleges, Online teaching, Tuitions."},{title:"Skills & Projects", detail:"Communication, Subject expertise, Patience."},{title:"Possible Roles", detail:"School Teacher, College Lecturer, Online Educator."}]},
+      "artist": { greeting:"Artist 🎨", intro:"Express your creativity — You said you are in class ", steps:[{title:"Why this job?", detail:"Artists create visual or performing arts to communicate ideas."},{title:"Who suits this?", detail:"Creative people who love drawing, painting, music, or design."},{title:"After Class 10", detail:"Focus on art, design, music, or relevant subjects."},{title:"After Class 12", detail:"Diploma or Degree in Fine Arts, Design, Animation, Music, Fashion."},{title:"In College", detail:"Build portfolio, attend exhibitions, participate online."},{title:"Jobs/Growth", detail:"Work in studios, media, design firms, or start your own."},{title:"Skills & Projects", detail:"Drawing, painting, digital tools, creativity."},{title:"Possible Roles", detail:"Painter, Animator, Designer, Musician, Fashion Designer."}]},
+      "banker": { greeting:"Banker 💰", intro:"Manage finances — You said you are in class ", steps:[{title:"Why this job?", detail:"Bankers help customers with accounts, loans, and financial services."},{title:"Who suits this?", detail:"Organized people who like numbers, service, problem-solving."},{title:"After Class 10", detail:"Finish Class 10 and focus on Maths, Accounts basics."},{title:"After Class 12", detail:"Graduation: B.Com, BBA depending on role."},{title:"Exams", detail:"IBPS, SBI PO, and private bank recruitment exams."},{title:"In Work", detail:"Start as clerk/PO, move to specialist or managerial roles."},{title:"Skills & Projects", detail:"Accounting, Communication, Computer basics."},{title:"Possible Roles", detail:"Bank PO/Clerk, Specialist Officers, Relationship Manager, Fintech."}]},
+      "lawyer": { greeting:"Lawyer ⚖️", intro:"Defend rights & law — You said you are in class ", steps:[{title:"Why this job?", detail:"Lawyers protect people, fight cases, and uphold justice."},{title:"Who suits this?", detail:"Analytical thinkers, confident speakers, ethical mindset."},{title:"After Class 10", detail:"Choose Science or Arts."},{title:"After Class 12", detail:"Take LLB or BA/ B.Com then LLB."},{title:"UG Degree", detail:"3-5 years LLB depending on route."},{title:"Skills & Projects", detail:"Debates, legal research, internships at law firms."},{title:"Jobs/Growth", detail:"Private law firms, government, NGOs."},{title:"Possible Roles", detail:"Corporate Lawyer, Public Prosecutor, Legal Advisor."}]},
+      "pilot": { greeting:"Pilot ✈️", intro:"Fly aircraft — You said you are in class ", steps:[{title:"Why this job?", detail:"Pilots transport people and cargo safely."},{title:"Who suits this?", detail:"Physically fit, calm, excellent vision."},{title:"After Class 10", detail:"Science with Maths and Physics."},{title:"After Class 12", detail:"Join flying school or B.Sc Aviation."},{title:"UG Degree", detail:"Commercial Pilot License (CPL). Training with flying hours."},{title:"Skills & Projects", detail:"Simulator practice, communication, navigation."},{title:"Jobs/Growth", detail:"Airlines, cargo, private jets, defense."},{title:"Possible Roles", detail:"Commercial Pilot, Flight Instructor, Cargo Pilot."}]},
+      "nurse": { greeting:"Nurse 🩺", intro:"Care for patients — You said you are in class ", steps:[{title:"Why this job?", detail:"Nurses support doctors and care for patients."},{title:"Who suits this?", detail:"Compassionate, patient, strong stamina."},{title:"After Class 10", detail:"Science with Biology, Physics, Chemistry."},{title:"After Class 12", detail:"Diploma or B.Sc Nursing."},{title:"UG Degree", detail:"B.Sc Nursing 4 years + internships."},{title:"Skills & Projects", detail:"Patient care, first aid, hospital experience."},{title:"Jobs/Growth", detail:"Hospitals, clinics, research, NGOs."},{title:"Possible Roles", detail:"Staff Nurse, Head Nurse, ICU Specialist."}]},
+      "scientist": { greeting:"Scientist 🔬", intro:"Research & innovate — You said you are in class ", steps:[{title:"Why this job?", detail:"Scientists explore, experiment, and invent new solutions."},{title:"Who suits this?", detail:"Curious minds, analytical thinking, love experiments."},{title:"After Class 10", detail:"Science stream."},{title:"After Class 12", detail:"B.Sc in Physics, Chemistry, Biology, or specialized field."},{title:"UG Degree", detail:"B.Sc + M.Sc/PhD depending on field."},{title:"Skills & Projects", detail:"Research, lab experiments, scientific writing."},{title:"Jobs/Growth", detail:"Research labs, universities, tech companies."},{title:"Possible Roles", detail:"Research Scientist, Lab Analyst, Biotech Scientist."}]},
+      "chef": { greeting:"Chef 🍳", intro:"Cook delicious food — You said you are in class ", steps:[{title:"Why this job?", detail:"Chefs create meals and manage kitchens."},{title:"Who suits this?", detail:"Creative, patient, organized, loves food."},{title:"After Class 10", detail:"Focus on food tech or culinary basics."},{title:"After Class 12", detail:"Join Culinary Institute or Diploma."},{title:"UG Degree", detail:"B.Sc Culinary Arts or Diploma."},{title:"Skills & Projects", detail:"Cooking, menu planning, internships in restaurants."},{title:"Jobs/Growth", detail:"Hotels, restaurants, cruise ships, own business."},{title:"Possible Roles", detail:"Executive Chef, Pastry Chef, Restaurant Owner."}]},
+      "actor": { greeting:"Actor 🎭", intro:"Perform on stage or screen — You said you are in class ", steps:[{title:"Why this job?", detail:"Actors entertain, tell stories, and create emotions."},{title:"Who suits this?", detail:"Expressive, confident, disciplined."},{title:"After Class 10", detail:"Focus on Arts, Drama, or English."},{title:"After Class 12", detail:"Theater courses, Film Acting courses."},{title:"UG Degree", detail:"BA in Drama, Theater, or related."},{title:"Skills & Projects", detail:"Stage plays, short films, auditions, acting workshops."},{title:"Jobs/Growth", detail:"Film, theater, web series, commercials."},{title:"Possible Roles", detail:"Film Actor, Theater Actor, Voice Artist."}]},
+      "journalist": { greeting:"Journalist 📰", intro:"Report news — You said you are in class ", steps:[{title:"Why this job?", detail:"Journalists inform public through media."},{title:"Who suits this?", detail:"Curious, fast writer, ethical."},{title:"After Class 10", detail:"Any stream."},{title:"After Class 12", detail:"BA in Journalism, Mass Communication."},{title:"UG Degree", detail:"BA/B.Sc Journalism 3 years."},{title:"Skills & Projects", detail:"Writing, interviews, media internships."},{title:"Jobs/Growth", detail:"Newspapers, TV, online media, freelancing."},{title:"Possible Roles", detail:"Reporter, Editor, Anchor, Investigative Journalist."}]},
+      "farmer": { greeting:"Farmer 🌾", intro:"Grow food & manage land — You said you are in class ", steps:[{title:"Why this job?", detail:"Farmers produce crops, manage livestock, and ensure food supply."},{title:"Who suits this?", detail:"Hardworking, patient, loves nature."},{title:"After Class 10", detail:"Focus on Science or Agriculture basics."},{title:"After Class 12", detail:"Diploma/Degree in Agriculture."},{title:"UG Degree", detail:"B.Sc Agriculture, Horticulture, or related."},{title:"Skills & Projects", detail:"Farming techniques, modern agriculture tools."},{title:"Jobs/Growth", detail:"Own farm, agri-business, research, government agriculture jobs."},{title:"Possible Roles", detail:"Farmer, Agronomist, Agricultural Consultant."}]},
+      "designer": { greeting:"Designer 🎨", intro:"Design visual experiences — You said you are in class ", steps:[{title:"Why this job?", detail:"Designers create graphics, UI/UX, fashion, or product designs."},{title:"Who suits this?", detail:"Creative, tech-friendly, artistic."},{title:"After Class 10", detail:"Focus on Art/Graphics."},{title:"After Class 12", detail:"Diploma/Degree in Design."},{title:"UG Degree", detail:"B.Des, Fashion, or Graphic Design courses."},{title:"Skills & Projects", detail:"Portfolio, Photoshop, Illustrator, UI/UX tools."},{title:"Jobs/Growth", detail:"Agencies, startups, fashion houses, freelance."},{title:"Possible Roles", detail:"Graphic Designer, Fashion Designer, UI/UX Designer."}]},
+      "entrepreneur": { greeting:"Entrepreneur 🚀", intro:"Start and grow businesses — You said you are in class ", steps:[{title:"Why this job?", detail:"Entrepreneurs create businesses and innovate."},{title:"Who suits this?", detail:"Risk-takers, leaders, problem-solvers."},{title:"After Class 10", detail:"Focus on Maths, Communication."},{title:"After Class 12", detail:"Degree in Business, Commerce, or related."},{title:"UG Degree", detail:"BBA, Business Management, Entrepreneurship courses."},{title:"Skills & Projects", detail:"Business planning, marketing, small ventures."},{title:"Jobs/Growth", detail:"Own startup, consultancy, expand business."},{title:"Possible Roles", detail:"Founder, Business Analyst, Startup CEO."}]},
+      "programmer": { greeting:"Programmer 💻", intro:"Write code & solve problems — You said you are in class ", steps:[{title:"Why this job?", detail:"Programmers develop software and apps."},{title:"Who suits this?", detail:"Logical thinkers, problem solvers, patient."},{title:"After Class 10", detail:"Focus on Maths, Logic."},{title:"After Class 12", detail:"B.Tech/Computer Science or IT courses."},{title:"UG Degree", detail:"B.Tech/BE in CS, or Diploma courses."},{title:"Skills & Projects", detail:"Programming languages, coding projects, GitHub portfolio."},{title:"Jobs/Growth", detail:"IT companies, startups, freelancing."},{title:"Possible Roles", detail:"Software Developer, Web Developer, AI Engineer."}]},
+      "musician": { greeting:"Musician 🎵", intro:"Create & perform music — You said you are in class ", steps:[{title:"Why this job?", detail:"Musicians compose, perform, and share music."},{title:"Who suits this?", detail:"Creative, disciplined, loves music."},{title:"After Class 10", detail:"Focus on Music, Arts."},{title:"After Class 12", detail:"Degree/Diploma in Music or Performing Arts."},{title:"UG Degree", detail:"B.Mus, Diploma in Music, or specialized courses."},{title:"Skills & Projects", detail:"Instrument training, singing, composing, performances."},{title:"Jobs/Growth", detail:"Orchestras, studios, teaching, live performances."},{title:"Possible Roles", detail:"Singer, Instrumentalist, Composer, Music Teacher."}]},
+      "photographer": { greeting:"Photographer 📸", intro:"Capture moments — You said you are in class ", steps:[{title:"Why this job?", detail:"Photographers capture images for art, media, or events."},{title:"Who suits this?", detail:"Creative, patient, detail-oriented."},{title:"After Class 10", detail:"Learn basics of photography, camera handling."},{title:"After Class 12", detail:"Diploma or degree in Photography, Visual Arts."},{title:"UG Degree", detail:"BFA in Photography, Visual Communication."},{title:"Skills & Projects", detail:"Camera skills, editing software, portfolio building."},{title:"Jobs/Growth", detail:"Freelance, studios, media houses."},{title:"Possible Roles", detail:"Event Photographer, Fashion Photographer, Photojournalist."}]},
+      "athlete": { greeting:"Athlete 🏅", intro:"Compete & excel in sports — You said you are in class ", steps:[{title:"Why this job?", detail:"Athletes train, compete, and inspire others."},{title:"Who suits this?", detail:"Physically fit, disciplined, team-oriented."},{title:"After Class 10", detail:"Focus on Physical Education and Fitness."},{title:"After Class 12", detail:"Sports science courses or professional training."},{title:"UG Degree", detail:"B.P.Ed or Sports Science degrees."},{title:"Skills & Projects", detail:"Fitness, training routines, competitions."},{title:"Jobs/Growth", detail:"Clubs, national teams, coaching, fitness industry."},{title:"Possible Roles", detail:"Athlete, Coach, Trainer, Sports Analyst."}]},
+      "psychologist": { greeting:"Psychologist 🧠", intro:"Understand minds & help people — You said you are in class ", steps:[{title:"Why this job?", detail:"Psychologists help people cope with mental health and behavior."},{title:"Who suits this?", detail:"Empathetic, good listener, analytical."},{title:"After Class 10", detail:"Science or Arts stream."},{title:"After Class 12", detail:"B.A/B.Sc in Psychology."},{title:"UG Degree", detail:"M.A/M.Sc in Psychology, specializations available."},{title:"Skills & Projects", detail:"Counseling, research, case studies."},{title:"Jobs/Growth", detail:"Clinics, schools, research, corporate counseling."},{title:"Possible Roles", detail:"Clinical Psychologist, Counselor, HR Psychologist."}]}
+    };
+
+    function showPath() {
+      const classInput = document.getElementById("classInput").value.trim();
+      const careerInput = document.getElementById("careerInput").value.trim().toLowerCase();
+      const errorMsg = document.getElementById("errorMsg");
+      if(!classInput || !careerInput) {
+        errorMsg.textContent = "Please fill both fields!";
+        return;
+      }
+      errorMsg.textContent = "";
+      displayPath(careerInput, classInput);
+    }
+
+    function exploreCareer(career) {
+      const classInput = prompt("Which class are you studying now?");
+      if(!classInput) return;
+      displayPath(career.toLowerCase(), classInput.trim());
+    }
+
+    function displayPath(career, classInput) {
+      const data = careersData[career];
+      if(!data) {
+        alert("Career path details not available for this career.");
+        return;
+      }
+      document.getElementById("home").style.display="none";
+      document.getElementById("careerOptions").style.display="none";
+      document.getElementById("aboutSection").style.display="none";
+      document.getElementById("pathScreen").style.display="block";
+      document.getElementById("greeting").textContent = data.greeting;
+      document.getElementById("introText").textContent = data.intro + classInput;
+      const pathDiv = document.getElementById("careerPath");
+      pathDiv.innerHTML = "";
+      data.steps.forEach(step => {
+        const stepDiv = document.createElement("div");
+        stepDiv.className="step";
+        stepDiv.innerHTML = `<h3>${step.title}</h3><p>${step.detail}</p>`;
+        pathDiv.appendChild(stepDiv);
+      });
+    }
+
+    function backHome() {
+      document.getElementById("pathScreen").style.display="none";
+      document.getElementById("home").style.display="block";
+      document.getElementById("careerOptions").style.display="grid";
+    }
+
+    function showHome() {
+      document.getElementById("home").style.display="block";
+      document.getElementById("careerOptions").style.display="grid";
+      document.getElementById("aboutSection").style.display="none";
+      document.getElementById("pathScreen").style.display="none";
+    }
+
+    function showAllCareers() {
+      document.getElementById("home").style.display="none";
+      document.getElementById("careerOptions").style.display="grid";
+      document.getElementById("aboutSection").style.display="none";
+      document.getElementById("pathScreen").style.display="none";
+    }
+
+    function showAbout() {
+      document.getElementById("home").style.display="none";
+      document.getElementById("careerOptions").style.display="none";
+      document.getElementById("aboutSection").style.display="block";
+      document.getElementById("pathScreen").style.display="none";
+    }
+  </script>
+
+</body>
+</html>
